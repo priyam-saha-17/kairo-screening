@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo · Screening workspace</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div>Kairo<small>Screening workspace</small></div></div>
+  <nav aria-label="Screening stages">
+    <button data-stage="0"><span class="nav-icon icon-role" aria-hidden="true"></span>Role setup</button>
+    <button data-stage="1"><span class="nav-icon icon-people" aria-hidden="true"></span>Candidates</button>
+    <button data-stage="2"><span class="nav-icon icon-voice" aria-hidden="true"></span>Voice screening</button>
+    <button data-stage="3"><span class="nav-icon icon-list" aria-hidden="true"></span>Shortlist</button>
+  </nav>
+  <div class="rail-foot"><span class="dot"></span><span id="connection">Checking Bolna connection</span></div>
+</aside>
+<main>
+  <header class="bar">
+    <span>Screening workspace <b aria-hidden="true">/</b> <strong id="stage-title">Role setup</strong></span>
+    <button class="secondary" id="demo"><span aria-hidden="true">▷</span> Try sample workflow</button>
+    <button class="primary" id="live-round" hidden>Start live screening</button>
+  </header>
+  <div class="content">
+  <p class="demo-notice" id="demo-notice" hidden><strong>Demo mode</strong> You’re viewing fictional candidates and sample interviews.</p>
+  <p class="notice" id="notice" role="alert" hidden></p>
+  <section id="stage0">
+    <div class="intro"><div><h1>Your next<br><em>screening round.</em></h1><p>Define the role and let the right conversations begin.</p></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <form id="job">
+      <div class="setup-grid">
+      <article class="card role-card">
+        <h2>Role details</h2>
+        <label>Job title<input name="title" required placeholder="e.g. Backend Engineer" maxlength="160"></label>
+        <label>Job description<textarea name="description" required placeholder="Paste the job responsibilities and must-have qualifications…" rows="6" maxlength="24000"></textarea></label>
+        <label>Screening criteria<input name="criteria" placeholder="Python, REST API | API development, PostgreSQL" required><small>Separate criteria with commas. Use | between equivalent terms.</small></label>
+      </article>
+      <div class="stack">
+      <article class="card targets-card">
+        <h2>Screening targets</h2>
+        <div class="field-pair">
+          <label>Interviews to run<input name="interviews" type="number" value="5" min="1" max="100" required></label>
+          <label>Shortlist size<input name="shortlist" type="number" value="3" min="1" max="100" required></label>
+        </div>
+      </article>
+      <article class="card logistics-card">
+        <h2>Hiring logistics <span class="muted optional">Optional</span></h2>
+        <label>Job location city<input name="job_city" maxlength="120" placeholder="e.g. Bengaluru"></label>
+        <div class="field-pair">
+          <label>Target days to onboard<input name="onboarding" type="number" min="0" max="9999" placeholder="30"></label>
+          <label>Preferred notice days<input name="notice" type="number" min="0" max="9999" placeholder="60"></label>
+        </div>
+        <label>Notice buyout policy<select name="buyout"><option>Recruiter review required</option><option>May consider supporting buyout</option><option>No employer-funded buyout</option></select></label>
+      </article>
+      </div>
+      </div>
+      <article class="card compensation-card">
+        <h2>Compensation <span class="muted optional">Optional</span></h2>
+        <div class="compensation-fields">
+          <label>Budget minimum<input name="salary_min" type="number" min="1" max="1000000000000" step="1" placeholder="1500000"></label>
+          <label>Budget maximum<input name="salary_max" type="number" min="1" max="1000000000000" step="1" placeholder="2200000"></label>
+          <label>Currency<input name="salary_currency" value="INR" maxlength="3" pattern="[A-Za-z]{3}" placeholder="INR"></label>
+          <label>Pay period<select name="salary_period"><option value="year">Per year</option><option value="month">Per month</option><option value="hour">Per hour</option></select></label>
+        </div>
+        <div class="field-pair">
+          <label>Compensation basis<select name="salary_basis"><option value="total">Total compensation / CTC</option><option value="base">Base salary / fixed pay</option></select></label>
+          <label class="check-field"><input name="salary_share" type="checkbox"><span>Share the range if the candidate asks</span></label>
+        </div>
+      </article>
+      <footer class="actions"><button class="primary">Continue to candidates <span aria-hidden="true">→</span></button></footer>
+    </form>
+  </section>
+  <section id="stage1" hidden>
+    <div class="intro"><div><h1>Meet your<br><em>candidate pool.</em></h1><p>Upload résumés, confirm contact details, and explore the match.</p></div></div>
+    <article class="card">
+      <label class="upload"><span aria-hidden="true">↑</span><strong>Upload résumé PDFs</strong><small>Select one or more PDFs with selectable text</small><input type="file" id="files" accept="application/pdf,.pdf" multiple></label>
+      <div id="candidates"></div>
+      <p id="match-method" class="footnote"></p>
+    </article>
+    <footer class="actions"><button class="secondary" data-stage="0">Back to role setup</button><button class="secondary" id="rank-keywords" hidden>Rank by keywords</button><button class="primary" id="rank">Rank résumés <span aria-hidden="true">→</span></button></footer>
+  </section>
+  <section id="stage2" hidden>
+    <div class="intro"><div><h1>Voice screening.<br><em>Hear their experience.</em></h1><p>Run your screening calls and review the evidence, candidate by candidate.</p></div></div>
+    <div id="call-metrics" class="metrics"></div>
+    <article class="card table-card"><h2>Candidate call queue</h2><div id="queue"></div><p class="footnote">Combined score uses 65% interview performance and 35% résumé match.</p></article>
+    <footer class="actions"><button class="secondary" data-stage="1">Back to candidates</button><button class="secondary" id="start">Start outbound calls</button><button class="primary" data-stage="3">View shortlist <span aria-hidden="true">→</span></button></footer>
+  </section>
+  <section id="stage3" hidden>
+    <div class="intro"><div><h1>Your shortlist,<br><em>backed by evidence.</em></h1><p>Compare résumé fit and interview performance to decide who moves forward.</p></div></div>
+    <div id="result-metrics" class="metrics"></div>
+    <article class="card table-card"><h2>Recommended shortlist <span id="shortlist-state" class="badge"></span></h2><p class="footnote">Kairo automatically scores completed interviews against your job criteria. Review the evidence and adjust scores before deciding who moves forward.</p><div id="results"></div><p class="footnote">Combined score uses 65% interview performance and 35% résumé match. Ties use the stronger interview score first. Incomplete interviews stay outside the recommendation.</p><button type="button" class="secondary" id="assess">Retry AI scoring</button></article>
+    <article class="card table-card"><h2>Interview evidence</h2><div id="review-list"></div></article>
+    <footer class="actions"><button class="secondary" data-stage="2">Back to voice screening</button></footer>
+  </section>
+  </div>
+</main>
+</div>
+<dialog id="review"><form id="review-form"><div class="dialog-head"><h2 id="review-title"></h2><button type="button" class="secondary" id="close-review">Close</button></div><p id="review-budget" class="review-budget" hidden></p><div id="review-body"></div><div id="review-fields"></div><footer class="actions"><button type="button" class="secondary" id="incomplete">Mark incomplete</button><button class="primary">Save evidence</button></footer></form></dialog>
+<dialog id="interview" aria-labelledby="interview-title">
+  <div class="dialog-head">
+    <div><h2 id="interview-title">Interview Q&amp;A</h2><p id="interview-candidate" class="interview-candidate"></p></div>
+    <form method="dialog"><button class="secondary">Close</button></form>
+  </div>
+  <div id="interview-scores" class="metrics interview-scores" hidden></div>
+  <p id="interview-status" class="muted" role="status"></p>
+  <div id="interview-turns"></div>
+</dialog>
+</body>
+</html>

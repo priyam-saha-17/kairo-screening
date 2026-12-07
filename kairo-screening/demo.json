@@ -1,0 +1,13 @@
+{
+  "job_title": "Backend engineer",
+  "job_description": "Build Python APIs, operate PostgreSQL, and collaborate with product.",
+  "criteria": [
+    {"id": "python_apis", "terms": ["Python", "FastAPI"]},
+    {"id": "database", "terms": ["PostgreSQL", "Postgres"]}
+  ],
+  "candidates": [
+    {"reference_id": "demo-a", "mobile_number": "+12025550101", "candidate_name": "Riya", "resume_text": "Built Python APIs for a retail platform. Maintained PostgreSQL reporting tables."},
+    {"reference_id": "demo-b", "mobile_number": "+12025550102", "candidate_name": "Dev", "resume_text": "Built order APIs using FastAPI and worked on SQLite migrations."},
+    {"reference_id": "demo-c", "mobile_number": "+12025550103", "candidate_name": "Sam", "resume_text": "Maintained PostgreSQL queries for product analytics."}
+  ]
+}

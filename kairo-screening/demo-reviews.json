@@ -1,0 +1,4 @@
+[
+  {"reference_id":"demo-a","status":"reviewed","ratings":{"python_apis":{"score":1,"evidence":"Described a Python API; ownership was unclear."},"database":{"score":1,"evidence":"Described maintaining existing database queries."}}},
+  {"reference_id":"demo-b","status":"reviewed","ratings":{"python_apis":{"score":2,"evidence":"Explained their role in building and monitoring the order API."},"database":{"score":2,"evidence":"Described tuning a PostgreSQL query using its execution plan in a recent project."}}}
+]
