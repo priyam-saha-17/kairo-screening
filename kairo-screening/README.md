@@ -80,8 +80,10 @@ Run regression checks with `python3 -m unittest discover -s tests -v`.
 
 Push the source to a GitHub repository, then in Render choose **New → Blueprint**
 and connect that repository. The root `render.yaml` sets up a Free web service.
-Sign in to the URL Render gives you with username `kairo` and the generated
-`KAIRO_PASSWORD` in the service's Environment settings.
+The Blueprint sets `KAIRO_PUBLIC_ACCESS=true`, so the Render URL opens without
+a login. Anyone with that URL can use the app and its configured call/scoring
+services. To restore private access, set `KAIRO_PUBLIC_ACCESS=false`; sign in
+with username `kairo` and the generated `KAIRO_PASSWORD` in Environment.
 
 For live calls, create a Neon Free Postgres project. Add its TLS connection
 string as `DATABASE_URL` and your Bolna key as `BOLNA_API_KEY` in Render's

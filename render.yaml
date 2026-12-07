@@ -8,6 +8,8 @@ services:
     startCommand: python web_app.py
     healthCheckPath: /healthz
     envVars:
+      - key: KAIRO_PUBLIC_ACCESS
+        value: "true"
       - key: KAIRO_PASSWORD
         generateValue: true
       - key: BOLNA_API_KEY

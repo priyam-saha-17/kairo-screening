@@ -281,13 +281,17 @@ class Dashboard(BaseHTTPRequestHandler):
 
 def make_server(port):
     hosted = bool(os.environ.get("RENDER"))
+    public_access = os.environ.get("KAIRO_PUBLIC_ACCESS", "").strip().lower() == "true"
     origin = os.environ.get("RENDER_EXTERNAL_URL", "").rstrip("/") if hosted else ""
     password = os.environ.get("KAIRO_PASSWORD", "") if hosted else ""
-    if hosted and (not origin.startswith("https://") or not password.strip()):
-        raise ValueError("Render requires an HTTPS service URL and KAIRO_PASSWORD.")
+    if hosted and not origin.startswith("https://"):
+        raise ValueError("Render requires an HTTPS service URL.")
+    if hosted and not public_access and not password.strip():
+        raise ValueError("Private hosting requires KAIRO_PASSWORD.")
     server = ThreadingHTTPServer(("0.0.0.0" if hosted else "127.0.0.1", port), Dashboard)
     server.public_origin = origin or f"http://127.0.0.1:{server.server_port}"
-    server.auth_header = b"Basic " + base64.b64encode(f"kairo:{password}".encode()) if hosted else b""
+    server.auth_header = (b"Basic " + base64.b64encode(f"kairo:{password}".encode())
+                          if hosted and not public_access else b"")
     return server
 
 

@@ -12,8 +12,12 @@ outside the repository; upload credentials through Render's secret settings.
    `DATABASE_URL` (the Neon connection string, with `sslmode=require`).
 4. Create the Blueprint. Render installs `requirements-render.txt`, starts
    `python web_app.py` and checks `/healthz` automatically.
-5. Once Live, open the provided HTTPS `onrender.com` URL. The username is
-   `kairo`; the password is the generated `KAIRO_PASSWORD` under Environment.
+5. Once Live, open the provided HTTPS `onrender.com` URL. With the Blueprint's
+   `KAIRO_PUBLIC_ACCESS=true` setting, the app opens directly without a login.
+   Anyone with the URL can use the screening and outbound-call controls.
+   API keys remain server-side. To restore private access, set
+   `KAIRO_PUBLIC_ACCESS=false`; username `kairo` and the generated
+   `KAIRO_PASSWORD` under Environment then protect the app.
 
 The Blueprint never stores API key values. If deploying an existing Blueprint,
 new `sync: false` secrets must be added to its Environment settings manually.
@@ -21,7 +25,7 @@ new `sync: false` secrets must be added to its Environment settings manually.
 ## Verify the deployment
 
 - `/healthz` returns `{"ok": true}`. This endpoint intentionally has no login.
-- Opening the app prompts for the Kairo username/password.
+- Public mode opens the app without credentials; private mode prompts for login.
 - **Try sample workflow** displays fictional results without placing calls.
 - The sidebar should show **Bolna key loaded**. On Render, both a Bolna key
   and `DATABASE_URL` are required for live calling.
