@@ -1,0 +1,16 @@
+{
+  "format": "Bolna saved API graph snapshot (not the graph editor's native download wrapper)",
+  "exported_at": "2026-12-07T01:56:00.014756+00:00",
+  "source_agent_id": "23ff7661-76bd-4a7c-9da5-e96958a00f3e",
+  "agent_name": "Kairo \u2014 Candidate Screening",
+  "task_index": 0,
+  "start_node": "intro",
+  "node_count": 13,
+  "edge_count": 27,
+  "removed_private_fields": [],
+  "sha256": {
+    "kairo.graph.json": "f1d35c04d1aadeedb44c55c0d3e81442b710bb1f188953e402262212392c98f1",
+    "kairo.agent.json": "5d4e419cebbfc4b744e1d9a5649844504980d41bdad01782cc3e6a1da5640e3d",
+    "validation.json": "70200a76c93db79ae2cbf579bf422471322158a6ca11bb10bfb3f5c8ead3882a"
+  }
+}
