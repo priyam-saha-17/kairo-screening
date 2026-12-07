@@ -40,7 +40,7 @@ flexibility and relevant conditions. It does **not** ask for current or past pay
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     UI[Browser workspace] --> PY[Python HTTP server]
     PY --> PDF[PDF parsing]
     PDF --> MATCH[Gemini + coverage + BM25]
